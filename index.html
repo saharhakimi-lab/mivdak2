@@ -21,6 +21,7 @@
   --text-muted: #64748b;
   --accent-green: #10b981;
   --accent-red: #ef4444;
+  --accent-amber: #f59e0b;
   --mentor-bg: #fff7ed;
   --mentor-border: #fdba74;
   --radius-lg: 20px;
@@ -34,8 +35,19 @@ body {
   font-family: 'Assistant', 'Rubik', sans-serif;
   background-color: var(--bg-main);
   color: var(--text-dark);
+  direction: rtl;
+  text-align: right;
   line-height: 1.6;
-  padding-bottom: 90px;
+  padding-bottom: 110px;
+}
+
+.ltr-inline {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.9em;
+  display: inline;
+  overflow-wrap: anywhere;
 }
 
 /* ============ TOP NAV ============ */
@@ -182,7 +194,7 @@ body {
   box-shadow: 0px 10px 25px rgba(0,0,0,0.15);
   border-radius: var(--radius-md);
   border: 1px solid var(--border-color);
-  z-index: 100;
+  z-index: 200;
   overflow: hidden;
   text-align: right;
 }
@@ -323,6 +335,7 @@ body {
   display: flex;
   align-items: center;
   gap: 14px;
+  text-align: right;
 }
 
 .mentor-avatar-img {
@@ -347,6 +360,7 @@ body {
   font-size: 14px;
   color: #ea580c;
   font-weight: 700;
+  unicode-bidi: isolate;
 }
 
 .motivation-btn {
@@ -404,6 +418,8 @@ body {
   border: 2px solid var(--border-color);
   font-size: 18px;
   font-weight: 700;
+  direction: rtl;
+  unicode-bidi: plaintext;
   text-align: center;
   margin-bottom: 20px;
   outline: none;
@@ -449,6 +465,7 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 12px;
   box-shadow: 0 4px 15px rgba(0,0,0,0.05);
 }
 
@@ -459,12 +476,36 @@ body {
   color: var(--primary-blue);
 }
 
+.progress-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.progress-count {
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--text-muted);
+  unicode-bidi: isolate;
+}
+
+.progress-pct {
+  font-weight: 800;
+  font-size: 14px;
+  color: var(--text-dark);
+  direction: ltr;
+  unicode-bidi: isolate;
+  min-width: 38px;
+  text-align: left;
+}
+
 .bar-outer {
   width: 180px;
   height: 10px;
   background: #e2e8f0;
   border-radius: 10px;
   overflow: hidden;
+  direction: rtl;
 }
 
 .bar-inner {
@@ -482,6 +523,8 @@ body {
   padding: 24px;
   margin-bottom: 20px;
   box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+  direction: rtl;
+  text-align: right;
 }
 
 .q-header {
@@ -504,6 +547,7 @@ body {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  direction: ltr;
 }
 
 .q-text-title {
@@ -511,12 +555,17 @@ body {
   font-size: 17px;
   font-weight: 800;
   color: var(--text-dark);
+  direction: rtl;
+  unicode-bidi: isolate;
+  text-align: right;
+  line-height: 1.5;
 }
 
 .options-grid-4 {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 10px;
+  direction: rtl;
 }
 
 .opt-label {
@@ -524,13 +573,15 @@ body {
   align-items: center;
   gap: 10px;
   background: #f8fafc;
-  border: 1px solid var(--border-color);
+  border: 2px solid var(--border-color);
   padding: 12px 16px;
   border-radius: var(--radius-md);
   cursor: pointer;
   font-weight: 700;
   transition: all 0.2s ease;
   font-size: 15px;
+  direction: rtl;
+  text-align: right;
 }
 
 .opt-label:hover {
@@ -538,10 +589,32 @@ body {
   border-color: var(--primary-blue);
 }
 
+.opt-label.selected {
+  background: var(--soft-blue);
+  border-color: var(--primary-blue);
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.12);
+}
+
 .opt-label input[type="radio"] {
   accent-color: var(--primary-blue);
   width: 18px;
   height: 18px;
+  flex-shrink: 0;
+}
+
+.opt-text {
+  flex: 1;
+  min-width: 0;
+  unicode-bidi: isolate;
+}
+
+.opt-text.opt-ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: right;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px;
+  overflow-wrap: anywhere;
 }
 
 /* SUBMIT BUTTON */
@@ -569,13 +642,23 @@ body {
 .result-box {
   text-align: center;
   padding: 20px 10px;
+  direction: rtl;
+}
+
+.student-display-res {
+  font-family: 'Rubik', sans-serif;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--primary-blue);
+  margin-bottom: 14px;
+  unicode-bidi: isolate;
 }
 
 .score-ring {
   width: 160px;
   height: 160px;
   border-radius: 50%;
-  margin: 0 auto 20px;
+  margin: 0 auto 18px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -589,13 +672,189 @@ body {
   font-size: 3.5rem;
   font-weight: 900;
   line-height: 1;
+  direction: ltr;
+  unicode-bidi: isolate;
 }
 
 .result-msg {
   font-family: 'Rubik', sans-serif;
-  font-size: 26px;
+  font-size: 24px;
   font-weight: 900;
-  margin-bottom: 25px;
+  margin-bottom: 8px;
+}
+
+.result-breakdown {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 14px 0 10px;
+}
+
+.stat-pill {
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-family: 'Rubik', sans-serif;
+  font-weight: 800;
+  font-size: 14px;
+  border: 1px solid var(--border-color);
+  background: #f8fafc;
+}
+
+.stat-pill.good { color: #059669; background: #ecfdf5; border-color: #a7f3d0; }
+.stat-pill.bad { color: #dc2626; background: #fef2f2; border-color: #fecaca; }
+.stat-pill.skip { color: #b45309; background: #fffbeb; border-color: #fde68a; }
+
+.sync-status {
+  font-family: 'Rubik', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  margin: 14px auto 22px;
+  padding: 10px 18px;
+  border-radius: 12px;
+  max-width: 560px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+  direction: rtl;
+  unicode-bidi: isolate;
+}
+
+.sync-status.ok {
+  background: #ecfdf5;
+  color: #047857;
+  border-color: #a7f3d0;
+}
+
+.sync-status.err {
+  background: #fff7ed;
+  color: #c2410c;
+  border-color: #fdba74;
+}
+
+/* REVIEW SECTION */
+.review-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 26px 0 14px;
+  text-align: right;
+  border-top: 2px solid #f1f5f9;
+  padding-top: 22px;
+}
+
+.review-header h3 {
+  font-family: 'Rubik', sans-serif;
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--text-dark);
+}
+
+.filter-group {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  background: #f1f5f9;
+  color: var(--text-dark);
+  border: 1px solid var(--border-color);
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-family: 'Rubik', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filter-btn:hover {
+  border-color: var(--primary-blue);
+  background: var(--soft-blue);
+}
+
+.filter-btn.active {
+  background: var(--primary-blue);
+  color: white;
+  border-color: var(--primary-blue);
+}
+
+.review-list {
+  max-height: 620px;
+  overflow-y: auto;
+  text-align: right;
+  direction: rtl;
+  border: 1px solid var(--border-color);
+  padding: 16px;
+  border-radius: var(--radius-md);
+  background: #f8fafc;
+}
+
+.review-item {
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  background: white;
+  margin-bottom: 12px;
+  border-right: 6px solid var(--border-color);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+  direction: rtl;
+  text-align: right;
+}
+
+.review-item:last-child {
+  margin-bottom: 0;
+}
+
+.review-item.correct {
+  border-right-color: var(--accent-green);
+  background: #f0fdf4;
+}
+
+.review-item.wrong {
+  border-right-color: var(--accent-red);
+  background: #fef2f2;
+}
+
+.review-item.unanswered {
+  border-right-color: var(--accent-amber);
+  background: #fffbeb;
+}
+
+.review-q-title {
+  font-family: 'Rubik', sans-serif;
+  font-weight: 800;
+  font-size: 16px;
+  color: #0f172a;
+  margin-bottom: 8px;
+  unicode-bidi: isolate;
+}
+
+.review-ans-row {
+  font-size: 15px;
+  margin-bottom: 4px;
+  unicode-bidi: isolate;
+}
+
+.review-correct-ans {
+  color: #047857;
+  font-weight: 800;
+  font-size: 15px;
+  margin-top: 4px;
+  unicode-bidi: isolate;
+}
+
+.review-expl {
+  font-size: 14px;
+  color: #334155;
+  margin-top: 8px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid #e2e8f0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  unicode-bidi: isolate;
 }
 
 /* TEACHER PANEL */
@@ -604,6 +863,7 @@ body {
   border-collapse: collapse;
   margin-top: 15px;
   text-align: right;
+  direction: rtl;
 }
 
 .teacher-table th, .teacher-table td {
@@ -647,15 +907,16 @@ body {
   position: relative;
 }
 
+/* חץ פונה ימינה לכיוון הבוט בפריסת RTL */
 .bot-callout::after {
   content: '';
   position: absolute;
-  left: -8px;
+  right: -8px;
   top: 50%;
   transform: translateY(-50%);
-  border-width: 6px 8px 6px 0;
+  border-width: 6px 0 6px 8px;
   border-style: solid;
-  border-color: transparent var(--primary-blue) transparent transparent;
+  border-color: transparent transparent transparent var(--primary-blue);
 }
 
 @keyframes bounce-callout {
@@ -687,6 +948,7 @@ body {
   font-size: 14px;
   font-family: 'JetBrains Mono', monospace;
   font-weight: 700;
+  direction: ltr;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -696,6 +958,7 @@ body {
 .bot-body {
   padding: 18px;
   text-align: center;
+  direction: rtl;
 }
 
 .bot-widget.collapsed .bot-header,
@@ -744,6 +1007,8 @@ body {
   font-family: 'JetBrains Mono', monospace;
   font-size: 13px;
   font-weight: 700;
+  direction: ltr;
+  unicode-bidi: isolate;
   margin-top: 10px;
 }
 
@@ -755,6 +1020,10 @@ body {
   .top-nav { flex-direction: column; align-items: stretch; }
   .nav-left-group { justify-content: center; }
   .subject-badge { justify-content: center; }
+  .progress-header { flex-direction: column; align-items: stretch; border-radius: 18px; }
+  .progress-meta { justify-content: space-between; }
+  .bar-outer { flex: 1; width: auto; }
+  .opt-text.opt-ltr { text-align: left; }
 }
 </style>
 </head>
@@ -783,7 +1052,7 @@ body {
       </div>
     </div>
 
-    <button onclick="toggleTeacherView()" class="teacher-btn">🔒 כניסת מורה</button>
+    <button type="button" onclick="toggleTeacherView()" class="teacher-btn">🔒 כניסת מורה</button>
     
     <div class="brand-badge">
       אקדמיית התקשוב
@@ -796,7 +1065,7 @@ body {
   <div class="hero-content">
     <div class="hero-text-right">
       <h1>יא'7 לומדים תקשוב עם המורה סהר 🚀</h1>
-      <p>בוחן תקשורת נתונים מסכם – 40 שאלות ברמת הסמכה 💥</p>
+      <p>בוחן תקשורת נתונים מסכם – 40 שאלות ברמת הסמכה 💥 (ערבוב אוטומטי + פירוט תשובות)</p>
     </div>
     <div class="hero-logos-left">
       <img src="https://lh3.googleusercontent.com/d/1oIkZlLHZWtFgoDblyxziTALQZwsyxAOo" class="hero-logo-img" alt="לוגו 1">
@@ -811,13 +1080,13 @@ body {
   <!-- MENTOR BOX -->
   <div class="mentor-card">
     <div class="mentor-info">
-      <img src="https://lh3.googleusercontent.com/d/1o5elzdR4gJ5Olw2D4n3M0s0DplLI80Ci" class="mentor-avatar-img" alt="אואטר מנטור">
+      <img src="https://lh3.googleusercontent.com/d/1o5elzdR4gJ5Olw2D4n3M0s0DplLI80Ci" class="mentor-avatar-img" alt="אווטאר מנטור">
       <div>
         <div class="mentor-title">פינת המנטור המטורלל:</div>
         <div class="mentor-desc" id="motivationQuote">לחצו על הכפתור משמאל לקבלת זריקת אנרגיה מטורללת לבחינה!</div>
       </div>
     </div>
-    <button class="motivation-btn" onclick="generateMotivation()">
+    <button type="button" class="motivation-btn" onclick="generateMotivation()">
       תדלק אותי במוטיבציה! ⚡
     </button>
   </div>
@@ -825,9 +1094,9 @@ body {
   <!-- LOGIN SECTION -->
   <div id="loginSection" class="card-panel login-box">
     <h2 class="login-title">ברוכים הבאים לבוחן מסכם - 40 שאלות</h2>
-    <p class="login-sub">אנא הכנס את שמך המלא כדי להתחיל בבוחן.</p>
-    <input type="text" id="studentName" placeholder="שם מלא..." class="text-input">
-    <button onclick="startQuiz()" class="start-btn">התחל מבחן כעת 🚀</button>
+    <p class="login-sub">אנא הכנס/י את שמך המלא כדי להתחיל בבוחן. השאלות והתשובות מתערבבות בכל ניסיון!</p>
+    <input type="text" id="studentName" dir="rtl" placeholder="שם מלא..." class="text-input">
+    <button type="button" onclick="startQuiz()" class="start-btn">התחל מבחן כעת 🚀</button>
   </div>
 
   <!-- QUIZ SECTION -->
@@ -835,8 +1104,9 @@ body {
     
     <div class="progress-header" id="progressBox">
       <div class="progress-title">התקדמות במבחן</div>
-      <div style="display:flex; align-items:center; gap:12px;">
-        <span id="progressText" style="font-weight:800; font-size:14px; color:var(--text-muted);">0%</span>
+      <div class="progress-meta">
+        <span id="progressCount" class="progress-count">0 מתוך 40</span>
+        <span id="progressText" class="progress-pct" dir="ltr">0%</span>
         <div class="bar-outer">
           <div id="progressBar" class="bar-inner"></div>
         </div>
@@ -845,33 +1115,51 @@ body {
 
     <div id="questionsList"></div>
 
-    <button onclick="calculateScore()" class="submit-btn">
+    <button type="button" id="submitBtn" onclick="calculateScore()" class="submit-btn">
       🚀 הגשת מבחן סופית
     </button>
   </div>
 
   <!-- RESULT SECTION -->
-  <div id="resultSection" class="card-panel result-box hidden">
+  <div id="resultSection" class="card-panel result-box hidden" dir="rtl">
+    <div id="studentNameDisplay" class="student-display-res"></div>
     <div id="scoreRing" class="score-ring">
-      <span id="finalScore" class="score-num">0</span>
+      <span id="finalScore" class="score-num" dir="ltr">0</span>
       <span style="font-weight:800; font-size:12px; color:var(--text-muted);">ציון סופי</span>
     </div>
     <div id="resultMsg" class="result-msg"></div>
-    <button onclick="location.reload()" class="start-btn" style="max-width:250px; margin:0 auto;">
+    <div id="resultBreakdown" class="result-breakdown"></div>
+    <div id="syncStatus" class="sync-status" dir="rtl"></div>
+
+    <div class="review-header">
+      <h3>📝 פירוט תשובות מלא ומשוב:</h3>
+      <div class="filter-group" id="filterGroup">
+        <button type="button" class="filter-btn active" data-filter="all" onclick="filterReview('all')">הכול</button>
+        <button type="button" class="filter-btn" data-filter="wrong" onclick="filterReview('wrong')">שגיאות ולא נענו</button>
+        <button type="button" class="filter-btn" data-filter="correct" onclick="filterReview('correct')">נכונות בלבד</button>
+      </div>
+    </div>
+    <div class="review-list" id="reviewContainer" dir="rtl"></div>
+
+    <button type="button" onclick="restartQuiz()" class="start-btn" style="max-width:260px; margin:26px auto 0; display:block;">
       מבחן חדש 🔄
     </button>
   </div>
 
   <!-- TEACHER SECTION -->
-  <div id="teacherSection" class="card-panel hidden">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
-      <h2 style="font-family:'Rubik', sans-serif; font-size:22px; font-weight:900;">📋 יומן ציונים (מורה)</h2>
-      <button onclick="hideTeacherView()" class="teacher-btn">חזרה למבחן</button>
+  <div id="teacherSection" class="card-panel hidden" dir="rtl">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:20px;">
+      <h2 style="font-family:'Rubik', sans-serif; font-size:22px; font-weight:900;">📋 יומן ציונים מקומי (מורה)</h2>
+      <div style="display:flex; gap:8px;">
+        <button type="button" onclick="clearTeacherData()" class="teacher-btn" style="color:#dc2626; border-color:#fecaca;">נקה יומן מקומי</button>
+        <button type="button" onclick="hideTeacherView()" class="teacher-btn">חזרה למבחן</button>
+      </div>
     </div>
     <table class="teacher-table">
       <thead>
         <tr>
-          <th>שם תלמיד</th>
+          <th>שם תלמיד/ה</th>
+          <th style="text-align:center;">נכונות</th>
           <th style="text-align:center;">ציון</th>
           <th>זמן הגשה</th>
         </tr>
@@ -885,7 +1173,7 @@ body {
 <!-- FLOATING BOT WIDGET CONTAINER -->
 <div class="bot-container">
   <div class="bot-widget collapsed" id="botWidget" onclick="expandBot(event)">
-    <div class="bot-header" onclick="toggleBot(event)">
+    <div class="bot-header" dir="ltr" onclick="toggleBot(event)">
       <span>NODE: SAHAR-BOT</span>
       <span>✕</span>
     </div>
@@ -895,7 +1183,7 @@ body {
       </div>
       <div style="font-weight:800; font-size:15px; color:#0f172a;">עוזר הבגרות יא'7 🤖</div>
       <div style="font-size:12px; color:#64748b; margin-bottom:10px;">צריך עזרה בתקשורת או בפתרון שאלת בגרות?</div>
-      <a href="https://gemini.google.com/gem/13FFjtbW5S3yg0EE1qBEQiP8GEMwoepKu?usp=sharing" target="_blank" class="bot-link">$ connect --dan-gpt</a>
+      <a href="https://gemini.google.com/gem/13FFjtbW5S3yg0EE1qBEQiP8GEMwoepKu?usp=sharing" target="_blank" rel="noopener noreferrer" class="bot-link" dir="ltr">$ connect --dan-gpt</a>
     </div>
   </div>
 
@@ -905,6 +1193,8 @@ body {
 </div>
 
 <script>
+const GOOGLE_SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbw6e-ScMwkXfTgyHtHerfqnQnRGBRSQmp40rHITm4lMpOsyoN80JppwQWFQp-qGmkja/exec";
+
 /* ============ DROPDOWN FUNCTIONS ============ */
 function toggleDropdown(e) {
   e.stopPropagation();
@@ -916,162 +1206,466 @@ document.addEventListener('click', function() {
   if (dropdown) dropdown.classList.remove('open');
 });
 
+/* ============ BIDI / ESCAPE / SHUFFLE HELPERS ============ */
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function isPureLTR(str) {
+  return !/[\u0590-\u05FF]/.test(str);
+}
+
+// Single-pass LTR isolation for multi-word English phrases, commands, IP/CIDR, ranges, and binary inside Hebrew text
+const LTR_TOKEN_REGEX = /(Cost \(Bandwidth\)|128\+64\+1\s*=\s*193|\b\d{1,3}\.\d{1,3}\.(?:\d{1,3}|x)\.(?:\d{1,3}|x)(?:\/\d{1,2})?\b|\b169\.254\b|\b[01]{8}\b|\/\d{1,2}\b|\b\d{1,5}-\d{1,5}\b|[A-Za-z][A-Za-z0-9+_-]*(?:\/[A-Za-z0-9+_-]+)*(?:\.[A-Za-z0-9]+)*(?: (?:[A-Za-z][A-Za-z0-9+_-]*(?:\/[A-Za-z0-9+_-]+)*(?:\.[A-Za-z0-9]+)*|\d{1,3}))*)/g;
+
+function formatBidi(str) {
+  const escaped = escapeHtml(str);
+  return escaped.replace(LTR_TOKEN_REGEX, '<bdi dir="ltr" class="ltr-inline">$1</bdi>');
+}
+
+function wrapAnswer(str) {
+  if (isPureLTR(str)) {
+    return `<bdi dir="ltr" class="ltr-inline">${escapeHtml(str)}</bdi>`;
+  }
+  return `<bdi dir="rtl">${formatBidi(str)}</bdi>`;
+}
+
+function shuffleArray(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+/* ============ QUESTIONS BANK (40 QUESTIONS) ============ */
 const questions = [
-    { id: 1, q: "מהו הערך הבינארי של המספר העשרוני 193?", options: ["11000001", "11000000", "10100001", "11100001"], a: "11000001" },
-    { id: 2, q: "כמה סיביות יש בכתובת IPv4?", options: ["32 סיביות", "64 סיביות", "128 סיביות", "48 סיביות"], a: "32 סיביות" },
-    { id: 3, q: "איזו שכבה במודל OSI אחראית על ניתוב (Routing)?", options: ["שכבת הרשת (3)", "שכבת התעבורה (4)", "שכבת היישום (7)", "שכבת ערוץ הנתונים (2)"], a: "שכבת הרשת (3)" },
-    { id: 4, q: "מהו תפקידו של פרוטוקול ה-DNS?", options: ["תרגום שמות מתחם לכתובות IP", "הקצאת כתובות IP באופן דינמי", "העברת קבצים", "אבטחת האתר"], a: "תרגום שמות מתחם לכתובות IP" },
-    { id: 5, q: "איזה פרוטוקול פועל בפורט 80?", options: ["HTTP", "HTTPS", "FTP", "DNS"], a: "HTTP" },
-    { id: 6, q: "מהו ה-Default Subnet Mask של Class C?", options: ["255.255.255.0", "255.255.0.0", "255.0.0.0", "255.255.255.255"], a: "255.255.255.0" },
-    { id: 7, q: "איזו כתובת IP היא כתובת Loopback?", options: ["127.0.0.1", "192.168.1.1", "10.0.0.1", "169.254.1.1"], a: "127.0.0.1" },
-    { id: 8, q: "כמה סיביות יש בכתובת MAC?", options: ["48", "32", "64", "128"], a: "48" },
-    { id: 9, q: "מהו תפקיד ה-Switch?", options: ["קישור מכשירים בתוך רשת מקומית (LAN)", "קישור בין רשתות שונות (WAN)", "סינון אתרים", "הגברת אות אלחוטי"], a: "קישור מכשירים בתוך רשת מקומית (LAN)" },
-    { id: 10, q: "איזה פרוטוקול משמש להקצאת כתובות IP אוטומטית?", options: ["DHCP", "DNS", "ARP", "ICMP"], a: "DHCP" },
-    { id: 11, q: "מהו פרוטוקול TCP?", options: ["פרוטוקול מכוון חיבור (Connection-Oriented)", "פרוטוקול ללא חיבור (Connectionless)", "פרוטוקול לשכבה הפיזית", "פרוטוקול ניתוב"], a: "פרוטוקול מכוון חיבור (Connection-Oriented)" },
-    { id: 12, q: "איזה כלי משמש לבדיקת קישוריות בסיסית?", options: ["Ping", "Ipconfig", "Tracert", "Nslookup"], a: "Ping" },
-    { id: 13, q: "מה המשמעות של כתובת IP שמתחילה ב-169.254?", options: ["המחשב לא קיבל כתובת מ-DHCP (APIPA)", "זו כתובת שרת גוגל", "זו כתובת Loopback", "זו כתובת רשת פנימית תקינה"], a: "המחשב לא קיבל כתובת מ-DHCP (APIPA)" },
-    { id: 14, q: "באיזו שכבה פועל ה-Hub?", options: ["השכבה הפיזית (1)", "שכבת הרשת (3)", "שכבת היישום", "שכבת ערוץ הנתונים"], a: "השכבה הפיזית (1)" },
-    { id: 15, q: "מהו ה-Port של פרוטוקול ה-SSH?", options: ["22", "23", "21", "80"], a: "22" },
-    { id: 16, q: "מהו ה-Port של פרוטוקול ה-Telnet?", options: ["23", "22", "25", "110"], a: "23" },
-    { id: 17, q: "איזה סוג כבל משמש לחיבור נתב למחשב (ללא MDIX)?", options: ["Crossover", "Straight-through", "Rollover", "Fiber"], a: "Crossover" },
-    { id: 18, q: "מה היתרון של סיב אופטי על כבל נחושת?", options: ["מרחק העברה גדול וחסינות להפרעות", "מחיר זול יותר", "קל יותר להתקנה", "גמישות גבוהה"], a: "מרחק העברה גדול וחסינות להפרעות" },
-    { id: 19, q: "מהו ה-AD (Administrative Distance) של ניתוב סטטי?", options: ["1", "90", "110", "120"], a: "1" },
-    { id: 20, q: "מהו ה-AD של פרוטוקול OSPF?", options: ["110", "120", "90", "20"], a: "110" },
-    { id: 21, q: "כמה כתובות Hosts ניתן להקצות ב-Subnet של /24?", options: ["254", "256", "510", "126"], a: "254" },
-    { id: 22, q: "מהו ה-VLAN ברירת המחדל במתגי סיסקו?", options: ["VLAN 1", "VLAN 0", "VLAN 10", "VLAN 100"], a: "VLAN 1" },
-    { id: 23, q: "איזה פרוטוקול מונע לופים (Loops) בשכבה 2?", options: ["STP", "VTP", "OSPF", "RIP"], a: "STP" },
-    { id: 24, q: "מהו פרוטוקול UDP?", options: ["מהיר יותר אך לא מבטיח הגעה", "איטי יותר אך אמין", "משמש רק למיילים", "פרוטוקול שכבה 3"], a: "מהיר יותר אך לא מבטיח הגעה" },
-    { id: 25, q: "מהו טווח הכתובות של Class A?", options: ["1-126", "128-191", "192-223", "224-239"], a: "1-126" },
-    { id: 26, q: "מהי פקודת ה-CLI לכניסה למצב הגדרות בסיסקו?", options: ["configure terminal", "enable", "show run", "interface config"], a: "configure terminal" },
-    { id: 27, q: "איזו פקודה מציגה את גרסת ה-IOS?", options: ["show version", "show ip interface", "show clock", "show flash"], a: "show version" },
-    { id: 28, q: "מהו ה-Metric של OSPF?", options: ["Cost (Bandwidth)", "Hop Count", "Delay", "Reliability"], a: "Cost (Bandwidth)" },
-    { id: 29, q: "איזה פרוטוקול אחראי על שליחת מיילים?", options: ["SMTP", "POP3", "IMAP", "SNMP"], a: "SMTP" },
-    { id: 30, q: "מהו פרוטוקול ICMP?", options: ["פרוטוקול להודעות בקרה (כמו Ping)", "פרוטוקול להעברת וידאו", "פרוטוקול הצפנה", "פרוטוקול ניתוב"], a: "פרוטוקול להודעות בקרה (כמו Ping)" },
-    { id: 31, q: "מה המשמעות של Full Duplex?", options: ["שידור וקליטה בו זמנית", "שידור או קליטה (לא יחד)", "שידור לצד אחד בלבד", "ניתוק הרשת"], a: "שידור וקליטה בו זמנית" },
-    { id: 32, q: "מהו ה-Port של HTTPS?", options: ["443", "80", "21", "53"], a: "443" },
-    { id: 33, q: "איזה סוג ניתוב מוגדר ידנית על ידי מנהל הרשת?", options: ["ניתוב סטטי", "ניתוב דינמי", "Default Gateway", "RIP"], a: "ניתוב סטטי" },
-    { id: 34, q: "מהי כתובת ה-Broadcast של הרשת 192.168.1.0/24?", options: ["192.168.1.255", "192.168.1.0", "255.255.255.255", "192.168.1.1"], a: "192.168.1.255" },
-    { id: 35, q: "כמה סיביות יש בכתובת IPv6?", options: ["128", "64", "32", "48"], a: "128" },
-    { id: 36, q: "מהו ה-Wildcard mask של /24?", options: ["0.0.0.255", "255.255.255.0", "0.0.255.255", "0.255.255.255"], a: "0.0.0.255" },
-    { id: 37, q: "איזו שכבה אחראית על דחיסה והצפנה?", options: ["שכבת התצוגה (6)", "שכבת היישום (7)", "שכבת השיחה (5)", "שכבת התעבורה (4)"], a: "שכבת התצוגה (6)" },
-    { id: 38, q: "מהו ה-Port של DHCP Server?", options: ["67", "68", "53", "25"], a: "67" },
-    { id: 39, q: "איזה רכיב מבצע NAT?", options: ["נתב (Router)", "מתג (Switch)", "מחשב קצה", "Hub"], a: "נתב (Router)" },
-    { id: 40, q: "מהי פקודת שמירת ההגדרות בנתב סיסקו?", options: ["copy running-config startup-config", "save all", "write memory", "שתי האפשרויות הנכונות"], a: "שתי האפשרויות הנכונות" }
+  { id: 1, q: "מהו הערך הבינארי של המספר העשרוני 193?", options: ["11000001", "11000000", "10100001", "11100001"], a: "11000001", expl: "בבינארי של 8 ביט: 128+64+1 = 193, לכן מדליקים את הסיביות במשקלים 128, 64 ו-1 ומקבלים 11000001." },
+  { id: 2, q: "כמה סיביות יש בכתובת IPv4?", options: ["32 סיביות", "64 סיביות", "128 סיביות", "48 סיביות"], a: "32 סיביות", expl: "כתובת IPv4 מורכבת מ-4 אוקטטות של 8 סיביות כל אחת, ובסך הכול 32 סיביות." },
+  { id: 3, q: "איזו שכבה במודל OSI אחראית על ניתוב (Routing)?", options: ["שכבת הרשת (3)", "שכבת התעבורה (4)", "שכבת היישום (7)", "שכבת ערוץ הנתונים (2)"], a: "שכבת הרשת (3)", expl: "שכבת הרשת (שכבה 3 במודל OSI) מנהלת כתובות לוגיות (IP) וקובעת את המסלול הטוב ביותר בין רשתות." },
+  { id: 4, q: "מהו תפקידו של פרוטוקול ה-DNS?", options: ["תרגום שמות מתחם לכתובות IP", "הקצאת כתובות IP באופן דינמי", "העברת קבצים", "אבטחת האתר"], a: "תרגום שמות מתחם לכתובות IP", expl: "DNS מתרגם שמות דומיין קריאים לאדם לכתובות IP כדי שמחשבים יוכלו לתקשר עם השרתים." },
+  { id: 5, q: "איזה פרוטוקול פועל בפורט 80?", options: ["HTTP", "HTTPS", "FTP", "DNS"], a: "HTTP", expl: "פרוטוקול HTTP לגלישה לא מוצפנת משתמש בפורט 80 כברירת מחדל (בעוד HTTPS משתמש ב-443)." },
+  { id: 6, q: "מהו ה-Default Subnet Mask של Class C?", options: ["255.255.255.0", "255.255.0.0", "255.0.0.0", "255.255.255.255"], a: "255.255.255.0", expl: "ב-Class C שלוש האוקטטות הראשונות (24 סיביות) מיועדות לרשת, ולכן מסכת ברירת המחדל היא 255.255.255.0." },
+  { id: 7, q: "איזו כתובת IP היא כתובת Loopback?", options: ["127.0.0.1", "192.168.1.1", "10.0.0.1", "169.254.1.1"], a: "127.0.0.1", expl: "כתובת 127.0.0.1 משמשת לבדיקה עצמית של מחסנית ה-TCP/IP במחשב המקומי מבלי לצאת לרשת." },
+  { id: 8, q: "כמה סיביות יש בכתובת MAC?", options: ["48", "32", "64", "128"], a: "48", expl: "כתובת MAC פיזית היא באורך 48 סיביות (6 בייטים), ומוצגת בדרך כלל ב-12 ספרות הקסדצימליות." },
+  { id: 9, q: "מהו תפקיד ה-Switch?", options: ["קישור מכשירים בתוך רשת מקומית (LAN)", "קישור בין רשתות שונות (WAN)", "סינון אתרים", "הגברת אות אלחוטי"], a: "קישור מכשירים בתוך רשת מקומית (LAN)", expl: "מתג (Switch) פועל בשכבה 2 ומעביר פרימים בין תחנות קצה בתוך אותה רשת מקומית לפי כתובות MAC." },
+  { id: 10, q: "איזה פרוטוקול משמש להקצאת כתובות IP אוטומטית?", options: ["DHCP", "DNS", "ARP", "ICMP"], a: "DHCP", expl: "שרת DHCP מחלק באופן אוטומטי כתובת IP, מסכת רשת, שער ברירת מחדל ושרת DNS לכל התקן מצטרף." },
+  { id: 11, q: "מהו פרוטוקול TCP?", options: ["פרוטוקול מכוון חיבור (Connection-Oriented)", "פרוטוקול ללא חיבור (Connectionless)", "פרוטוקול לשכבה הפיזית", "פרוטוקול ניתוב"], a: "פרוטוקול מכוון חיבור (Connection-Oriented)", expl: "TCP מקים חיבור לפני העברת נתונים ומבטיח אמינות, סדר קבלה ואישורים." },
+  { id: 12, q: "איזה כלי משמש לבדיקת קישוריות בסיסית?", options: ["Ping", "Ipconfig", "Tracert", "Nslookup"], a: "Ping", expl: "פקודת Ping שולחת הודעות ICMP ובודקת האם יש קישוריות בין המקור ליעד ומה זמן התגובה." },
+  { id: 13, q: "מה המשמעות של כתובת IP שמתחילה ב-169.254?", options: ["המחשב לא קיבל כתובת מ-DHCP (APIPA)", "זו כתובת שרת גוגל", "זו כתובת Loopback", "זו כתובת רשת פנימית תקינה"], a: "המחשב לא קיבל כתובת מ-DHCP (APIPA)", expl: "כאשר המחשב לא מצליח להשיג כתובת משרת DHCP, מערכת ההפעלה מקצה לו כתובת APIPA זמנית בטווח 169.254.x.x." },
+  { id: 14, q: "באיזו שכבה פועל ה-Hub?", options: ["השכבה הפיזית (1)", "שכבת הרשת (3)", "שכבת היישום", "שכבת ערוץ הנתונים"], a: "השכבה הפיזית (1)", expl: "Hub הוא רכזת הפועלת בשכבה הפיזית בלבד ומשחזרת אות חשמלי לכל הפורטים ללא קריאת כתובות." },
+  { id: 15, q: "מהו ה-Port של פרוטוקול ה-SSH?", options: ["22", "23", "21", "80"], a: "22", expl: "פרוטוקול SSH לגישה וניהול מרוחק מוצפן פועל כברירת מחדל בפורט 22." },
+  { id: 16, q: "מהו ה-Port של פרוטוקול ה-Telnet?", options: ["23", "22", "25", "110"], a: "23", expl: "פרוטוקול Telnet לגישה מרוחקת לא מוצפנת פועל כברירת מחדל בפורט 23." },
+  { id: 17, q: "איזה סוג כבל משמש לחיבור נתב למחשב (ללא MDIX)?", options: ["Crossover", "Straight-through", "Rollover", "Fiber"], a: "Crossover", expl: "נתב ומחשב נחשבים לרכיבים מאותה קבוצת ממשק פיזית (ללא Auto-MDIX), ולכן מחברים ביניהם בכבל מוצלב (Crossover)." },
+  { id: 18, q: "מה היתרון של סיב אופטי על כבל נחושת?", options: ["מרחק העברה גדול וחסינות להפרעות", "מחיר זול יותר", "קל יותר להתקנה", "גמישות גבוהה"], a: "מרחק העברה גדול וחסינות להפרעות", expl: "סיב אופטי מעביר אור ולא חשמל, לכן הוא חסין להפרעות אלקטרומגנטיות ומאפשר טווחים ארוכים ורוחב פס גבוה." },
+  { id: 19, q: "מהו ה-AD (Administrative Distance) של ניתוב סטטי?", options: ["1", "90", "110", "120"], a: "1", expl: "לניתוב סטטי יש Administrative Distance של 1, ולכן הוא מועדף על פני פרוטוקולי ניתוב דינמיים כמו OSPF (110) ו-RIP (120)." },
+  { id: 20, q: "מהו ה-AD של פרוטוקול OSPF?", options: ["110", "120", "90", "20"], a: "110", expl: "ערך ברירת המחדל של Administrative Distance עבור OSPF בציוד Cisco הוא 110." },
+  { id: 21, q: "כמה כתובות Hosts ניתן להקצות ב-Subnet של /24?", options: ["254", "256", "510", "126"], a: "254", expl: "ב-/24 נותרות 8 סיביות למארחים (256 כתובות סך הכול). מחסירים 2 כתובות שמורות (רשת וברודקאסט) ומקבלים 254." },
+  { id: 22, q: "מהו ה-VLAN ברירת המחדל במתגי סיסקו?", options: ["VLAN 1", "VLAN 0", "VLAN 10", "VLAN 100"], a: "VLAN 1", expl: "כל הפורטים במתג Cisco משויכים כברירת מחדל ל-VLAN 1, שלא ניתן למחוק אותו." },
+  { id: 23, q: "איזה פרוטוקול מונע לופים (Loops) בשכבה 2?", options: ["STP", "VTP", "OSPF", "RIP"], a: "STP", expl: "פרוטוקול STP מזהה קישורים כפולים במתגים וחוסם פורט נבחר כדי למנוע לולאות וסערות Broadcast בשכבה 2." },
+  { id: 24, q: "מהו פרוטוקול UDP?", options: ["מהיר יותר אך לא מבטיח הגעה", "איטי יותר אך אמין", "משמש רק למיילים", "פרוטוקול שכבה 3"], a: "מהיר יותר אך לא מבטיח הגעה", expl: "UDP הוא פרוטוקול ללא חיבור בשכבת התעבורה עם תקורה נמוכה ומהירות גבוהה, ללא אישורי קבלה." },
+  { id: 25, q: "מהו טווח הכתובות של Class A?", options: ["1-126", "128-191", "192-223", "224-239"], a: "1-126", expl: "האוקטטה הראשונה של Class A היא 1-126 (הערך 127 שמור עבור Loopback)." },
+  { id: 26, q: "מהי פקודת ה-CLI לכניסה למצב הגדרות בסיסקו?", options: ["configure terminal", "enable", "show run", "interface config"], a: "configure terminal", expl: "מתוך מצב Privileged EXEC מריצים configure terminal כדי להיכנס למצב Global Configuration." },
+  { id: 27, q: "איזו פקודה מציגה את גרסת ה-IOS?", options: ["show version", "show ip interface", "show clock", "show flash"], a: "show version", expl: "פקודת show version מציגה את גרסת ה-IOS, דגם ההתקן, זמן העבודה (uptime) ופרטי הזיכרון." },
+  { id: 28, q: "מהו ה-Metric של OSPF?", options: ["Cost (Bandwidth)", "Hop Count", "Delay", "Reliability"], a: "Cost (Bandwidth)", expl: "פרוטוקול OSPF בוחר את הנתיב הטוב ביותר לפי Cost, המחושב על בסיס רוחב הפס (Bandwidth) של הקישורים." },
+  { id: 29, q: "איזה פרוטוקול אחראי על שליחת מיילים?", options: ["SMTP", "POP3", "IMAP", "SNMP"], a: "SMTP", expl: "SMTP אחראי על שליחת דואר אלקטרוני והעברתו בין שרתים, בעוד POP3 ו-IMAP משמשים לקבלת מיילים." },
+  { id: 30, q: "מהו פרוטוקול ICMP?", options: ["פרוטוקול להודעות בקרה (כמו Ping)", "פרוטוקול להעברת וידאו", "פרוטוקול הצפנה", "פרוטוקול ניתוב"], a: "פרוטוקול להודעות בקרה (כמו Ping)", expl: "ICMP פועל בשכבת הרשת ומשמש לבדיקות תקשורת, הודעות שגיאה ודיווחי בקרה כמו ב-Ping וב-Tracert." },
+  { id: 31, q: "מה המשמעות של Full Duplex?", options: ["שידור וקליטה בו זמנית", "שידור או קליטה (לא יחד)", "שידור לצד אחד בלבד", "ניתוק הרשת"], a: "שידור וקליטה בו זמנית", expl: "בתקשורת Full Duplex ניתן לשדר ולקלוט נתונים באותו הזמן בשני הכיוונים ללא התנגשויות." },
+  { id: 32, q: "מהו ה-Port של HTTPS?", options: ["443", "80", "21", "53"], a: "443", expl: "גלישת אינטרנט מאובטחת באמצעות HTTPS (על גבי TLS/SSL) פועלת כברירת מחדל בפורט 443." },
+  { id: 33, q: "איזה סוג ניתוב מוגדר ידנית על ידי מנהל הרשת?", options: ["ניתוב סטטי", "ניתוב דינמי", "Default Gateway", "RIP"], a: "ניתוב סטטי", expl: "ניתוב סטטי מוזן ידנית בטבלת הניתוב על ידי מנהל הרשת ואינו מתעדכן אוטומטית במקרה של תקלה." },
+  { id: 34, q: "מהי כתובת ה-Broadcast של הרשת 192.168.1.0/24?", options: ["192.168.1.255", "192.168.1.0", "255.255.255.255", "192.168.1.1"], a: "192.168.1.255", expl: "ב-/24 האוקטטה האחרונה מוקדשת למארחים, וכאשר כל סיביותיה דלוקות (255) מתקבלת כתובת ה-Broadcast של הרשת." },
+  { id: 35, q: "כמה סיביות יש בכתובת IPv6?", options: ["128", "64", "32", "48"], a: "128", expl: "כתובת IPv6 היא באורך 128 סיביות (לעומת 32 סיביות ב-IPv4), ומספקת מרחב כתובות עצום." },
+  { id: 36, q: "מהו ה-Wildcard mask של /24?", options: ["0.0.0.255", "255.255.255.0", "0.0.255.255", "0.255.255.255"], a: "0.0.0.255", expl: "Wildcard mask הוא ההופכי של מסכת הרשת: מחסירים את 255.255.255.0 מ-255.255.255.255 ומקבלים 0.0.0.255." },
+  { id: 37, q: "איזו שכבה אחראית על דחיסה והצפנה?", options: ["שכבת התצוגה (6)", "שכבת היישום (7)", "שכבת השיחה (5)", "שכבת התעבורה (4)"], a: "שכבת התצוגה (6)", expl: "שכבת התצוגה (שכבה 6 במודל OSI) מטפלת בייצוג הנתונים, המרת קידודים, דחיסה והצפנה." },
+  { id: 38, q: "מהו ה-Port של DHCP Server?", options: ["67", "68", "53", "25"], a: "67", expl: "שרת DHCP מאזין בפורט UDP 67, בעוד לקוח DHCP משתמש בפורט UDP 68." },
+  { id: 39, q: "איזה רכיב מבצע NAT?", options: ["נתב (Router)", "מתג (Switch)", "מחשב קצה", "Hub"], a: "נתב (Router)", expl: "תרגום כתובות IP פרטיות לציבוריות (NAT) מתבצע בשכבה 3 על ידי נתב או חומת אש בגבול הרשת." },
+  { id: 40, q: "אילו פקודות משמשות לשמירת ההגדרות הפעילות (running-config) לזיכרון ה-NVRAM בנתב סיסקו?", options: ["copy running-config startup-config וגם write memory", "save all וגם copy flash startup-config", "write erase וגם copy startup-config running-config", "save running-config וגם backup config"], a: "copy running-config startup-config וגם write memory", expl: "בציוד Cisco IOS הפקודה התקנית לשמירת ההגדרות מה-RAM אל ה-NVRAM היא copy running-config startup-config, וכן הפקודה הקצרה write memory מבצעת אותה פעולה." }
 ];
 
+/* ============ STATE ============ */
+let activeQuestions = [];
 let userAnswers = {};
-let teacherData = JSON.parse(localStorage.getItem('finalQuizResults')) || [];
+let lastReviewData = [];
+let currentFilter = 'all';
+let teacherData = [];
+try {
+  teacherData = JSON.parse(localStorage.getItem('finalQuizResults')) || [];
+} catch (err) {
+  teacherData = [];
+}
+
+document.getElementById('studentName').addEventListener('keydown', function(e) {
+  if (e.key === 'Enter') {
+    startQuiz();
+  }
+});
 
 function startQuiz() {
-    const name = document.getElementById('studentName').value.trim();
-    if(!name) return alert("אנא הכנס שם מלא!");
-    document.getElementById('loginSection').classList.add('hidden');
-    document.getElementById('quizSection').classList.remove('hidden');
-    renderQuestions();
+  const name = document.getElementById('studentName').value.trim();
+  if (!name) {
+    alert("אנא הכנס/י שם מלא!");
+    document.getElementById('studentName').focus();
+    return;
+  }
+
+  userAnswers = {};
+  lastReviewData = [];
+  currentFilter = 'all';
+
+  // ערבוב סדר השאלות וגם סדר התשובות בכל ניסיון
+  activeQuestions = shuffleArray(questions).map(q => ({
+    ...q,
+    shuffledOptions: shuffleArray(q.options)
+  }));
+
+  updateProgress();
+  document.getElementById('submitBtn').disabled = false;
+  document.getElementById('loginSection').classList.add('hidden');
+  document.getElementById('resultSection').classList.add('hidden');
+  document.getElementById('teacherSection').classList.add('hidden');
+  document.getElementById('quizSection').classList.remove('hidden');
+
+  renderQuestions();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 function renderQuestions() {
-    const list = document.getElementById('questionsList');
-    list.innerHTML = '';
-    questions.forEach((q, idx) => {
-        const qDiv = document.createElement('div');
-        qDiv.className = "q-card";
-        qDiv.innerHTML = `
-            <div class="q-header">
-                <span class="q-badge">${idx+1}</span>
-                <h3 class="q-text-title">${q.q}</h3>
-            </div>
-            <div class="options-grid-4">
-                ${q.options.map(opt => `
-                    <label class="opt-label">
-                        <input type="radio" name="q${q.id}" value="${opt}" onchange="saveAnswer(${q.id}, '${opt}')">
-                        <span>${opt}</span>
-                    </label>
-                `).join('')}
-            </div>
-        `;
-        list.appendChild(qDiv);
+  const list = document.getElementById('questionsList');
+  list.innerHTML = '';
+
+  activeQuestions.forEach((q, idx) => {
+    const qDiv = document.createElement('div');
+    qDiv.className = 'q-card';
+
+    const header = document.createElement('div');
+    header.className = 'q-header';
+
+    const badge = document.createElement('span');
+    badge.className = 'q-badge';
+    badge.dir = 'ltr';
+    badge.textContent = String(idx + 1);
+
+    const title = document.createElement('h3');
+    title.className = 'q-text-title';
+    title.dir = 'rtl';
+    title.innerHTML = formatBidi(q.q);
+
+    header.appendChild(badge);
+    header.appendChild(title);
+
+    const grid = document.createElement('div');
+    grid.className = 'options-grid-4';
+
+    q.shuffledOptions.forEach(opt => {
+      const label = document.createElement('label');
+      label.className = 'opt-label';
+      label.dir = 'rtl';
+
+      const radio = document.createElement('input');
+      radio.type = 'radio';
+      radio.name = `q${q.id}`;
+      radio.value = opt;
+      radio.addEventListener('change', () => {
+        saveAnswer(q.id, opt);
+        grid.querySelectorAll('.opt-label').forEach(l => l.classList.remove('selected'));
+        label.classList.add('selected');
+      });
+
+      const span = document.createElement('span');
+      span.className = 'opt-text';
+      if (isPureLTR(opt)) {
+        span.classList.add('opt-ltr');
+        span.dir = 'ltr';
+        span.textContent = opt;
+      } else {
+        span.dir = 'rtl';
+        span.innerHTML = formatBidi(opt);
+      }
+
+      label.appendChild(radio);
+      label.appendChild(span);
+      grid.appendChild(label);
     });
+
+    qDiv.appendChild(header);
+    qDiv.appendChild(grid);
+    list.appendChild(qDiv);
+  });
 }
 
 function saveAnswer(id, val) {
-    userAnswers[id] = val;
-    const pct = Math.round((Object.keys(userAnswers).length / questions.length) * 100);
-    document.getElementById('progressBar').style.width = pct + '%';
-    document.getElementById('progressText').innerText = `${pct}%`;
+  userAnswers[id] = val;
+  updateProgress();
+}
+
+function updateProgress() {
+  const total = activeQuestions.length || questions.length;
+  const answered = Object.keys(userAnswers).length;
+  const pct = Math.round((answered / total) * 100);
+  document.getElementById('progressBar').style.width = pct + '%';
+  document.getElementById('progressText').textContent = `${pct}%`;
+  document.getElementById('progressCount').textContent = `${answered} מתוך ${total}`;
 }
 
 function calculateScore() {
-    if(Object.keys(userAnswers).length < questions.length) {
-        if(!confirm("לא ענית על כל השאלות. להגיש בכל זאת?")) return;
-    }
-    let correct = 0;
-    questions.forEach(q => { if(userAnswers[q.id] === q.a) correct++; });
-    const score = Math.round((correct / questions.length) * 100);
-    
-    saveToTeacher(score);
-    showResults(score);
-}
+  const total = activeQuestions.length;
+  const answered = Object.keys(userAnswers).length;
 
-function showResults(score) {
-    document.getElementById('quizSection').classList.add('hidden');
-    document.getElementById('resultSection').classList.remove('hidden');
-    document.getElementById('finalScore').innerText = score;
-    
-    const ring = document.getElementById('scoreRing');
-    const msg = document.getElementById('resultMsg');
-    
-    if (score >= 60) {
-        ring.style.borderColor = '#10b981';
-        ring.style.background = '#f0fdf4';
-        document.getElementById('finalScore').style.color = '#10b981';
-        msg.innerText = "כל הכבוד! עברת את המבחן בהצלחה! 🎉";
-        msg.style.color = '#10b981';
+  if (answered < total) {
+    const missing = total - answered;
+    if (!confirm(`ענית על ${answered} מתוך ${total} שאלות (נותרו ${missing} ללא מענה). להגיש בכל זאת?`)) {
+      return;
+    }
+  }
+
+  document.getElementById('submitBtn').disabled = true;
+
+  let correct = 0;
+  let wrong = 0;
+  let unanswered = 0;
+
+  lastReviewData = activeQuestions.map((q, idx) => {
+    const userAns = Object.prototype.hasOwnProperty.call(userAnswers, q.id) ? userAnswers[q.id] : null;
+    let status = 'unanswered';
+    if (userAns === null) {
+      unanswered++;
+    } else if (userAns === q.a) {
+      status = 'correct';
+      correct++;
     } else {
-        ring.style.borderColor = '#ef4444';
-        ring.style.background = '#fef2f2';
-        document.getElementById('finalScore').style.color = '#ef4444';
-        msg.innerText = "לא נורא, כדאי לחזור על החומר ולנסות שוב! 💪";
-        msg.style.color = '#ef4444';
+      status = 'wrong';
+      wrong++;
     }
+    return {
+      order: idx + 1,
+      q: q.q,
+      userAns,
+      correctAns: q.a,
+      expl: q.expl,
+      status
+    };
+  });
+
+  const score = Math.round((correct / total) * 100);
+  const studentName = document.getElementById('studentName').value.trim() || "אורח/ת";
+
+  saveToTeacher(studentName, score, correct, total);
+  showResults(studentName, score, correct, wrong, unanswered, total);
+  syncToGoogleSheet(studentName, score, correct, total);
 }
 
-function saveToTeacher(score) {
-    const entry = {
-        name: document.getElementById('studentName').value,
-        score: score,
-        time: new Date().toLocaleTimeString('he-IL')
-    };
-    teacherData.push(entry);
+function showResults(studentName, score, correct, wrong, unanswered, total) {
+  document.getElementById('quizSection').classList.add('hidden');
+  document.getElementById('resultSection').classList.remove('hidden');
+
+  document.getElementById('studentNameDisplay').textContent = `לתלמיד/ה: ${studentName}`;
+  document.getElementById('finalScore').textContent = score;
+
+  const ring = document.getElementById('scoreRing');
+  const msg = document.getElementById('resultMsg');
+  const scoreEl = document.getElementById('finalScore');
+
+  if (score >= 90) {
+    ring.style.borderColor = '#10b981';
+    ring.style.background = '#f0fdf4';
+    scoreEl.style.color = '#10b981';
+    msg.textContent = "מצטיין/ת! שליטה מדהימה בחומר! 🏆";
+    msg.style.color = '#059669';
+  } else if (score >= 60) {
+    ring.style.borderColor = '#10b981';
+    ring.style.background = '#f0fdf4';
+    scoreEl.style.color = '#10b981';
+    msg.textContent = "כל הכבוד! עברת את המבחן בהצלחה! 🎉";
+    msg.style.color = '#10b981';
+  } else {
+    ring.style.borderColor = '#ef4444';
+    ring.style.background = '#fef2f2';
+    scoreEl.style.color = '#ef4444';
+    msg.textContent = "לא נורא, כדאי לחזור על ההסברים ולנסות שוב! 💪";
+    msg.style.color = '#ef4444';
+  }
+
+  const breakdown = document.getElementById('resultBreakdown');
+  breakdown.innerHTML = `
+    <span class="stat-pill good">✅ נכונות: ${correct} מתוך ${total}</span>
+    <span class="stat-pill bad">❌ שגויות: ${wrong}</span>
+    ${unanswered > 0 ? `<span class="stat-pill skip">⚪ לא נענו: ${unanswered}</span>` : ''}
+  `;
+
+  // עדכון טקסט הכפתורים בסינון עם ספירה עדכנית
+  const filterButtons = document.querySelectorAll('#filterGroup .filter-btn');
+  filterButtons.forEach(btn => {
+    const f = btn.dataset.filter;
+    if (f === 'all') btn.textContent = `הכול (${total})`;
+    if (f === 'wrong') btn.textContent = `שגיאות ולא נענו (${wrong + unanswered})`;
+    if (f === 'correct') btn.textContent = `נכונות בלבד (${correct})`;
+    btn.classList.toggle('active', f === 'all');
+  });
+
+  currentFilter = 'all';
+  renderReview();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function filterReview(filterType) {
+  currentFilter = filterType;
+  document.querySelectorAll('#filterGroup .filter-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.filter === filterType);
+  });
+  renderReview();
+}
+
+function renderReview() {
+  const container = document.getElementById('reviewContainer');
+  container.innerHTML = '';
+
+  const items = lastReviewData.filter(item => {
+    if (currentFilter === 'wrong') return item.status !== 'correct';
+    if (currentFilter === 'correct') return item.status === 'correct';
+    return true;
+  });
+
+  if (items.length === 0) {
+    container.innerHTML = `<div style="text-align:center; padding:24px; color:var(--text-muted); font-weight:700;">אין שאלות להצגה בקטגוריה זו.</div>`;
+    return;
+  }
+
+  items.forEach(item => {
+    const div = document.createElement('div');
+    div.className = `review-item ${item.status}`;
+    div.dir = 'rtl';
+
+    let statusText = '';
+    let userLine = '';
+    if (item.status === 'correct') {
+      statusText = '✅ נכון';
+      userLine = `התשובה שלך: <strong>${wrapAnswer(item.userAns)}</strong> ${statusText}`;
+    } else if (item.status === 'wrong') {
+      statusText = '❌ שגוי';
+      userLine = `התשובה שלך: <strong>${wrapAnswer(item.userAns)}</strong> ${statusText}`;
+    } else {
+      statusText = '⚪ לא נענה';
+      userLine = `התשובה שלך: <strong>לא נבחרה תשובה</strong> ${statusText}`;
+    }
+
+    div.innerHTML = `
+      <div class="review-q-title">${item.order}. ${formatBidi(item.q)}</div>
+      <div class="review-ans-row">${userLine}</div>
+      ${item.status !== 'correct' ? `<div class="review-correct-ans">התשובה הנכונה: ${wrapAnswer(item.correctAns)}</div>` : ''}
+      <div class="review-expl">💡 ${formatBidi(item.expl)}</div>
+    `;
+    container.appendChild(div);
+  });
+}
+
+function syncToGoogleSheet(name, score, correct, total) {
+  const syncStatus = document.getElementById('syncStatus');
+  syncStatus.className = 'sync-status';
+  syncStatus.textContent = 'שולח ציון לגיליון המורה...';
+
+  const payload = {
+    studentName: name,
+    score: score,
+    correctAnswers: correct,
+    totalQuestions: total,
+    timestamp: new Date().toLocaleString('he-IL')
+  };
+
+  fetch(GOOGLE_SHEET_WEBHOOK_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  }).then(() => {
+    syncStatus.className = 'sync-status ok';
+    syncStatus.textContent = '✔ הציון נרשם בהצלחה בגיליון האלקטרוני של המורה!';
+  }).catch(() => {
+    syncStatus.className = 'sync-status err';
+    syncStatus.textContent = 'קיימת בעיה בתקשורת לגיליון, אך הציון מוצג לפניך ונשמר מקומית.';
+  });
+}
+
+function restartQuiz() {
+  userAnswers = {};
+  lastReviewData = [];
+  currentFilter = 'all';
+  document.getElementById('resultSection').classList.add('hidden');
+  document.getElementById('quizSection').classList.add('hidden');
+  document.getElementById('teacherSection').classList.add('hidden');
+  document.getElementById('loginSection').classList.remove('hidden');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function saveToTeacher(name, score, correct, total) {
+  const entry = {
+    name: name,
+    score: score,
+    correct: correct,
+    total: total,
+    time: new Date().toLocaleString('he-IL')
+  };
+  teacherData.push(entry);
+  try {
     localStorage.setItem('finalQuizResults', JSON.stringify(teacherData));
+  } catch (err) {
+    // התעלמות משגיאת אחסון מקומי מלא או חסום
+  }
 }
 
 function toggleTeacherView() {
-    if(prompt("הכנס סיסמת מורה:") === "1234") {
-        document.getElementById('loginSection').classList.add('hidden');
-        document.getElementById('quizSection').classList.add('hidden');
-        document.getElementById('resultSection').classList.add('hidden');
-        document.getElementById('teacherSection').classList.remove('hidden');
-        updateTeacherTable();
-    } else {
-        alert("סיסמה שגויה!");
-    }
+  if (prompt("הכנס סיסמת מורה:") === "1234") {
+    document.getElementById('loginSection').classList.add('hidden');
+    document.getElementById('quizSection').classList.add('hidden');
+    document.getElementById('resultSection').classList.add('hidden');
+    document.getElementById('teacherSection').classList.remove('hidden');
+    updateTeacherTable();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } else {
+    alert("סיסמה שגויה!");
+  }
 }
 
 function hideTeacherView() {
-    document.getElementById('teacherSection').classList.add('hidden');
-    document.getElementById('loginSection').classList.remove('hidden');
+  document.getElementById('teacherSection').classList.add('hidden');
+  document.getElementById('loginSection').classList.remove('hidden');
+}
+
+function clearTeacherData() {
+  if (confirm("למחוק את כל הציונים מהיומן המקומי בדפדפן זה?")) {
+    teacherData = [];
+    try {
+      localStorage.removeItem('finalQuizResults');
+    } catch (err) {}
+    updateTeacherTable();
+  }
 }
 
 function updateTeacherTable() {
-    const body = document.getElementById('teacherTableBody');
-    body.innerHTML = teacherData.slice().reverse().map(res => `
-        <tr>
-            <td style="font-weight:700; color:#0f172a;">${res.name}</td>
-            <td style="text-align:center; font-weight:900; color:${res.score >= 60 ? '#10b981' : '#ef4444'}">${res.score}</td>
-            <td style="color:#64748b; font-size:14px;">${res.time}</td>
-        </tr>
-    `).join('');
+  const body = document.getElementById('teacherTableBody');
+  if (teacherData.length === 0) {
+    body.innerHTML = `<tr><td colspan="4" style="text-align:center; color:#64748b; font-weight:700;">עדיין אין הגשות שמורות בדפדפן זה.</td></tr>`;
+    return;
+  }
+  body.innerHTML = teacherData.slice().reverse().map(res => {
+    const scoreVal = Number(res.score) || 0;
+    const detail = (res.correct !== undefined && res.total !== undefined)
+      ? `<bdi dir="ltr">${escapeHtml(res.correct)}/${escapeHtml(res.total)}</bdi>`
+      : '-';
+    return `
+      <tr>
+        <td style="font-weight:700; color:#0f172a;">${escapeHtml(res.name)}</td>
+        <td style="text-align:center; font-weight:700; color:#475569;">${detail}</td>
+        <td style="text-align:center; font-weight:900; color:${scoreVal >= 60 ? '#10b981' : '#ef4444'}"><bdi dir="ltr">${scoreVal}</bdi></td>
+        <td style="color:#64748b; font-size:14px;"><bdi dir="ltr">${escapeHtml(res.time)}</bdi></td>
+      </tr>
+    `;
+  }).join('');
 }
 
 const quotes = [
